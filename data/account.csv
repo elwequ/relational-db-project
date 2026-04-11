@@ -19,4 +19,3 @@ user_id,account_type,name,login,age,email,consent_pd
 18,person,Артем П.,artem_p,26,pavlov@gmail.com,true
 19,person,Света Степанова,svet_step,33,svetlana@mail.ru,true
 20,person,Игорь Борисов,igor_boris,40,borisov@pro.ru,true
-

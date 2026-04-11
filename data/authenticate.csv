@@ -21,4 +21,3 @@ auth_id,user_id,method_type,identifier,password_hash
 20,20,google,google_id_808,NULL
 21,6,email,alex@mail.ru,$2b$12$X1D.rB...
 22,10,google,google_id_999,NULL
-
