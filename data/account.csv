@@ -1,0 +1,22 @@
+user_id,account_type,name,login,age,email,consent_pd
+1,company,Фонд "Чистый Лес",clean_forest,NULL,info@forest.ru,true
+2,company,Арктика-М,arctica_m,NULL,main@arctica.org,true
+3,company,НКО "Вторая Жизнь",2life,NULL,re@2life.ru,true
+4,company,Зелёный Город,green_city,NULL,city@green.org,true
+5,company,Центр "Океан",ocean_center,NULL,save@ocean.ru,true
+6,person,Александр Петров,sanya_p,28,alex@mail.ru,true
+7,person,Даша Соколова,dasha_sok,19,daria@yandex.ru,true
+8,person,Максим Кузнецов,max_kuz,34,max@gmail.com,true
+9,person,Лена М.,elena_m,22,m.elena@eco.ru,true
+10,person,Дмитрий Савельев,dima_sav,45,dima@work.ru,true
+11,person,Катя Волкова,katya_v,28,volkova_k@list.ru,true
+12,person,Алексей Морозов,alex_moroz,31,morozov@yandex.ru,true
+13,person,Ольга Л.,olga_le,24,olga_l@mail.ru,true
+14,person,Никита К.,nikita_k,20,nikita@gmail.com,true
+15,person,Татьяна Сергеевна,tanya_s,37,tanya@eco.org,true
+16,person,Андрей Ф.,andrey_f,29,fedorov@bk.ru,true
+17,person,Юля Соловьева,yulia_solo,21,solovieva@yandex.ru,true
+18,person,Артем П.,artem_p,26,pavlov@gmail.com,true
+19,person,Света Степанова,svet_step,33,svetlana@mail.ru,true
+20,person,Игорь Борисов,igor_boris,40,borisov@pro.ru,true
+
