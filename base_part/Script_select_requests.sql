@@ -54,3 +54,8 @@ SELECT
 FROM eco_bd.transaction
 WHERE type = 'expense'
 GROUP BY target;
+
+SELECT ep.event_id, COUNT(ep.user_id), e.event_name
+FROM eco_bd.event_participant ep JOIN eco_bd.event e ON ep.event_id = e.event_id
+GROUP BY ep.event_id, e.event_name
+ORDER BY COUNT(ep.user_id) DESC;
