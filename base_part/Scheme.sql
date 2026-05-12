@@ -1,6 +1,6 @@
 CREATE SCHEMA IF NOT EXISTS eco_bd;
 
-CREATE TABLE eco_bd.account (
+CREATE TABLE IF NOT EXISTS eco_bd.account (
 	user_id SERIAL PRIMARY KEY,
 	account_type VARCHAR(10) NOT NULL CHECK (account_type IN ('person', 'company')),
 	name VARCHAR(255) NOT NULL,
@@ -10,7 +10,7 @@ CREATE TABLE eco_bd.account (
 	consent_pd BOOLEAN NOT NULL DEFAULT FALSE
 );
 
-CREATE TABLE eco_bd.authenticate (
+CREATE TABLE IF NOT EXISTS eco_bd.authenticate (
 	auth_id SERIAL PRIMARY KEY,
 	user_id INTEGER NOT NULL REFERENCES eco_bd.account (user_id),
 	method_type VARCHAR(20) NOT NULL,
@@ -24,7 +24,7 @@ CREATE TABLE eco_bd.authenticate (
 	)
 );
 
-CREATE TABLE eco_bd.event (
+CREATE TABLE IF NOT EXISTS eco_bd.event (
 	event_id SERIAL PRIMARY KEY,
 	event_name VARCHAR(255) NOT NULL,
 	user_id INTEGER NOT NULL REFERENCES eco_bd.account (user_id),
@@ -35,7 +35,7 @@ CREATE TABLE eco_bd.event (
 	money_need DECIMAL(15, 2) DEFAULT 0 CHECK (money_need >= 0)
 );
 
-CREATE TABLE eco_bd.transaction (
+CREATE TABLE IF NOT EXISTS eco_bd.transaction (
 	transaction_id SERIAL PRIMARY KEY,
 	amount DECIMAL(15, 2) NOT NULL CHECK (amount <> 0),
 	type VARCHAR(10) CHECK (type IN ('income', 'expense')),
@@ -51,12 +51,12 @@ CREATE TABLE eco_bd.transaction (
 	)
 );
 
-CREATE TABLE eco_bd.skill (
+CREATE TABLE IF NOT EXISTS eco_bd.skill (
 	skill_id SERIAL PRIMARY KEY,
 	skill_name VARCHAR(100) NOT NULL UNIQUE
 );
 
-CREATE TABLE eco_bd.user_skill (
+CREATE TABLE IF NOT EXISTS eco_bd.user_skill (
 	user_id INTEGER,
 	skill_id INTEGER,
 	
@@ -65,7 +65,7 @@ CREATE TABLE eco_bd.user_skill (
 	FOREIGN KEY (skill_id) REFERENCES eco_bd.skill (skill_id)
 );
 
-CREATE TABLE eco_bd.event_skill (
+CREATE TABLE IF NOT EXISTS eco_bd.event_skill (
 	event_id INTEGER,
 	skill_id INTEGER,
 	
@@ -74,7 +74,7 @@ CREATE TABLE eco_bd.event_skill (
 	FOREIGN KEY (skill_id) REFERENCES eco_bd.skill (skill_id)
 );
 
-CREATE TABLE eco_bd.event_need (
+CREATE TABLE IF NOT EXISTS eco_bd.event_need (
 	need_id SERIAL PRIMARY KEY,
 	event_id INTEGER NOT NULL REFERENCES eco_bd.event (event_id),
 	item_name VARCHAR(255) NOT NULL,
@@ -85,7 +85,7 @@ CREATE TABLE eco_bd.event_need (
 	UNIQUE(event_id, item_name)
 );
 
-CREATE TABLE eco_bd.event_participant (
+CREATE TABLE IF NOT EXISTS eco_bd.event_participant (
 	event_id INTEGER,
 	user_id INTEGER,
 	reg_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -97,19 +97,19 @@ CREATE TABLE eco_bd.event_participant (
 	FOREIGN KEY (user_id) REFERENCES eco_bd.account (user_id)
 );
 
-CREATE TABLE eco_bd.piggy_bank (
+CREATE TABLE IF NOT EXISTS eco_bd.piggy_bank (
 	id INTEGER DEFAULT 1 PRIMARY KEY CHECK (id = 1),
 	balance DECIMAL(15, 2) DEFAULT 0 CHECK (balance >= 0)
 );
 
-CREATE TABLE eco_bd.gallery (
+CREATE TABLE IF NOT EXISTS eco_bd.gallery (
 	media_id SERIAL PRIMARY KEY,
 	event_id INTEGER REFERENCES eco_bd.event (event_id),
 	file_url VARCHAR(500) NOT NULL,
 	is_main BOOLEAN DEFAULT FALSE
 );
 
-CREATE TABLE eco_bd.article (
+CREATE TABLE IF NOT EXISTS eco_bd.article (
 	article_id SERIAL PRIMARY KEY,
 	title VARCHAR(255) NOT NULL,
 	text TEXT NOT NULL,
@@ -122,23 +122,3 @@ CREATE TABLE eco_bd.article (
 -- сразу создаем одну строку для piggy_bank вместо csv файла
 
 INSERT INTO eco_bd.piggy_bank (id, balance) VALUES (1, 0.00)
-
-
-
-CREATE OR REPLACE FUNCTION eco_bd.update_piggy_balance()
-RETURNS TRIGGER AS $$
-BEGIN
-    IF NEW.event_id IS NULL THEN
-        UPDATE eco_bd.piggy_bank 
-        SET balance = balance + NEW.amount 
-        WHERE id = 1;
-    END IF;
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-
-CREATE TRIGGER trg_update_piggy_bank
-AFTER INSERT ON eco_bd.transaction
-FOR EACH ROW
-EXECUTE FUNCTION eco_bd.update_piggy_balance();
