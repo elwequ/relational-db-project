@@ -1,1 +1,9 @@
 .DS_Store
+.AppleDouble
+.LSOverride
+.vscode/
+.idea/
+*.db
+*.sqlite
+*.sqlite3
+*.log
